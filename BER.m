@@ -50,6 +50,8 @@ BER_LMMSE = zeros(1, length(SNR));
 BER_LRA_MMSE_g = zeros(1, length(SNR));
 BER_LRA_MMSE_Optimized = zeros(1, length(SNR));
 BER_LRA_MMSE_s = zeros(1, length(SNR));
+% Inicialización de MSE utilizado en algunos algoritmos
+MSE_1 = 0;
 % Comprobación de la Parallel Computing Toolbox
 hasPCT = license('test','Distrib_Computing_Toolbox');
 if ~hasPCT
