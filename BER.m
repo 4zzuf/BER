@@ -50,6 +50,8 @@ BER_LMMSE = zeros(1, length(SNR));
 BER_LRA_MMSE_g = zeros(1, length(SNR));
 BER_LRA_MMSE_Optimized = zeros(1, length(SNR));
 BER_LRA_MMSE_s = zeros(1, length(SNR));
+% Inicialización de MSE utilizado en algunos algoritmos
+MSE_1 = 0;
 % Comprobación de la Parallel Computing Toolbox
 hasPCT = license('test','Distrib_Computing_Toolbox');
 if ~hasPCT
@@ -163,8 +165,8 @@ for h = 1:channel_realizations
              1i * asin(transpose(K) * imag(H * Cx * H' + Cn) * K))^(-1);
         % LMMSE Weights
         W_LMMSE = (H' * H + (sigma_n^2 / sigma_x^2) * eye(Nt)) \ H';
-        %MSE for Greedy     
-            [W_LRA_MMSE_g, B_g, MSE_1]= greedy_search(B_all, alpha_mse, 2*Nr, I_Nr_r, Cn_r, H_r, Cx_r, n_max_comb, h, MSE_1);
+        %MSE for Greedy
+            [W_LRA_MMSE_g, B_g, MSE_1]= greedy_search(B_all, alpha_mse, 2*Nr, I_Nr_r, Cn_r, H_r, Cx_r);
         %%SINR
             [W_LRA_MMSE_s, B_s, MSE_1]= get_B_opt_2_seq_sinr(B_alpha_f, alpha, I_Nr_r, Cn_r, H_r, Cx_r,sigma_n, Nt, Nr);
 
